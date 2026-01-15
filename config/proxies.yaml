@@ -1,0 +1,27 @@
+# ========== 代理池行为配置 ==========
+pool:
+  enabled: true
+  check_interval: 300
+  min_pool_size: 5
+  max_fail_count: 3
+  check_timeout: 10
+
+# ========== 代理来源 ==========
+proxies:
+  - host: 127.0.0.1
+    port: 7890
+    protocol: http
+
+# 代理API（动态获取）
+api:
+  enabled: false
+  url: "http://api.kuaidaili.com/get?num=10&format=json"
+  format: json
+  count_per_request: 10
+
+# ========== 域名代理策略 ==========
+rules:
+  "*.fastmarkets.com": true
+  "*.reuters.com": false
+  "*.antaranews.com": false
+  "*": auto

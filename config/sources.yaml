@@ -1,0 +1,33 @@
+sources:
+  # 第一梯队 - 核心源
+  - name: reuters
+    url: https://www.reuters.com/markets/commodities
+    fetcher: browser
+    headless: false  # Reuters反爬强，需要有头模式
+    weight: 0.9
+    keywords: [nickel, copper, aluminum, zinc, lead, tin]
+
+  - name: lme
+    url: https://www.lme.com
+    fetcher: browser
+    weight: 0.9
+    type: data
+
+  - name: antara
+    url: https://www.antaranews.com
+    rss_url: https://www.antaranews.com/rss/ekonomi
+    fetcher: rss
+    weight: 0.8
+    keywords: [nikel, ESDM, RKAB]
+
+  # 第二梯队 - 行业源
+  - name: fastmarkets
+    url: https://www.fastmarkets.com/insights
+    fetcher: browser
+    weight: 0.6
+
+# Playwright约束
+browser_config:
+  max_concurrency: 2
+  timeout_ms: 30000
+  headless: true
